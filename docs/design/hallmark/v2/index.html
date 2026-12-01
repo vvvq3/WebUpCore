@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варианты главной: новая компоновка</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--paper:#0D0C15;--card:#1A1925;--ink:#FFFFFF;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--signal:#63D5FF;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font)}
+main{max-width:1200px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+p{color:var(--muted);max-width:66ch;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{font-size:20px;margin:0}
+.body p{margin:0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:12px}
+a{color:var(--signal)}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Главная: три новые компоновки</h1>
+<p>Наш тёмный стиль, но совсем другое устройство страницы. Цифры и факты только реальные, с сайта и из демо. Остальные страницы сайта не менялись.</p>
+<div class="grid">
+<article class="card"><img src="shots/a-1-first-screen.jpg" alt="Вариант A, первый экран"><div class="body"><h2>A. Рабочее место</h2><p>Главное на странице — сам продукт: живая панель грейда Александра Лукьянова (Senior 8,5, звезда 10 факторов, вкладки архитектура, рейтинг, результирующий код).</p><div class="links"><a href="a/">Открыть</a><a href="shots/a-2-full-page.jpg">Вся страница картинкой</a></div></div></article>
+<article class="card"><img src="shots/b-1-first-screen.jpg" alt="Вариант B, первый экран"><div class="body"><h2>B. Путь одного merge request</h2><p>Одна линия через страницу: от Read-Only доступа к Git до честных часов (160 списано, 80 сделано) и четырёх продуктов.</p><div class="links"><a href="b/">Открыть</a><a href="shots/b-2-full-page.jpg">Вся страница картинкой</a></div></div></article>
+<article class="card"><img src="shots/c-1-first-screen.jpg" alt="Вариант C, первый экран"><div class="body"><h2>C. Четыре вопроса</h2><p>Главная как оглавление четырёх вопросов руководителя: каждый ведёт к короткому ответу продукта со скриншотом.</p><div class="links"><a href="c/">Открыть</a><a href="shots/c-2-full-page.jpg">Вся страница картинкой</a></div></div></article>
+</div>
+</main>
+</body>
+</html>
