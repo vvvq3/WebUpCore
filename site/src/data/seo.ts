@@ -2,13 +2,14 @@
 // Семантическое ядро целиком — docs/SEO.md (корень репозитория).
 import type { Lang } from './i18n';
 
-export type PageKey = 'home' | 'grade' | 'ai' | 'projects' | 'mentor' | 'blog' | 'blog-2' | 'blog-3' | 'v-linear' | 'v-slides' | 'v-datadog';
+export type PageKey = 'home' | 'grade' | 'ai' | 'projects' | 'mentor' | 'blog' | 'blog-2' | 'blog-3' | 'v-linear' | 'v-slides' | 'v-datadog' | 'v-slides-a' | 'v-slides-b' | 'v-slides-c' | 'v-datadog-a' | 'v-datadog-b' | 'v-datadog-c';
 /** Раунд 114: варианты главной для показа владельцу — noindex и без sitemap. */
-export const PREVIEW_KEYS: PageKey[] = ['v-linear', 'v-slides', 'v-datadog'];
+export const PREVIEW_KEYS: PageKey[] = ['v-linear', 'v-slides', 'v-datadog', 'v-slides-a', 'v-slides-b', 'v-slides-c', 'v-datadog-a', 'v-datadog-b', 'v-datadog-c'];
 
 export const ROUTES: Record<PageKey, string> = {
   home: '', grade: 'grade/', ai: 'ai/', projects: 'projects/', mentor: 'mentor/', blog: 'blog/', 'blog-2': 'blog/2/', 'blog-3': 'blog/3/',
   'v-linear': 'v/linear/', 'v-slides': 'v/slides/', 'v-datadog': 'v/datadog/',
+  'v-slides-a': 'v/slides-a/', 'v-slides-b': 'v/slides-b/', 'v-slides-c': 'v/slides-c/', 'v-datadog-a': 'v/datadog-a/', 'v-datadog-b': 'v/datadog-b/', 'v-datadog-c': 'v/datadog-c/',
 };
 
 type Meta = { title: string; description: string; keywords: string };
@@ -58,6 +59,12 @@ export const SEO: Record<Lang, Record<PageKey, Meta>> = {
     'v-linear': { title: 'UpCore — главная, вариант «Linear»', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
     'v-slides': { title: 'UpCore — главная, вариант «Слайды на весь экран»', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
     'v-datadog': { title: 'UpCore — главная, вариант «Datadog»', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-slides-a': { title: 'UpCore — главная, вариант slides-a', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-slides-b': { title: 'UpCore — главная, вариант slides-b', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-slides-c': { title: 'UpCore — главная, вариант slides-c', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-datadog-a': { title: 'UpCore — главная, вариант datadog-a', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-datadog-b': { title: 'UpCore — главная, вариант datadog-b', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-datadog-c': { title: 'UpCore — главная, вариант datadog-c', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
   },
   en: {
     home: {
@@ -103,5 +110,11 @@ export const SEO: Record<Lang, Record<PageKey, Meta>> = {
     'v-linear': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
     'v-slides': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
     'v-datadog': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-slides-a': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-slides-b': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-slides-c': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-datadog-a': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-datadog-b': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-datadog-c': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
   },
 };

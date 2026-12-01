@@ -102,6 +102,8 @@ CSS = '''<style>
 .hv-acc__img{position:absolute;top:0;right:0;width:calc(58.33% - 20px)}
 .hv-acc details:not([open]) .hv-acc__img{display:none}
 .hv-tilt{perspective:2400px}
+.hv-col-btns .uc-btns{grid-auto-flow:row;width:100%}
+.hv-flex-btns{display:flex!important;flex-wrap:wrap;gap:12px}
 .hv-tilt>div{transform:rotateX(24deg) rotateZ(-5deg) scale(.96);transform-origin:50% 0}
 @media (max-width:900px){
  .hv-split,.hv-feat,.hv-band,.hv-acc{grid-template-columns:minmax(0,1fr)}
@@ -159,8 +161,13 @@ def home_linear():
     return bp.page('UpCore — главная (Linear)', '\n'.join(body), 6000, name='Home-linear')
 
 # ======================================================================= 2. слайды на весь первый экран
-def bg_slider():
-    """Слайдер на весь первый экран: те же 14 экранов и та же смена полосой (site.ts, [data-slider]), картинки во весь блок."""
+OV_LEFT = ['linear-gradient(90deg, rgba(13,12,21,0.94) 0%, rgba(13,12,21,0.86) 42%, rgba(13,12,21,0.55) 75%, rgba(13,12,21,0.45) 100%)',
+           'linear-gradient(180deg, rgba(13,12,21,0.55) 0%, rgba(13,12,21,0) 22%, rgba(13,12,21,0) 60%, rgba(13,12,21,0.95) 100%)']
+
+def bg_slider(overlays=None, label='right: 24px; top: 20px;'):
+    """Слайдер на весь первый экран: те же 14 экранов и та же смена полосой (site.ts, [data-slider]), картинки во весь блок.
+    overlays — слои затемнения (CSS background), label — место подписи «upcore://screens / … 01 / 14»."""
+    ov = ''.join('<div style="position: absolute; inset: 0; z-index: 4; background: %s;"></div>' % o.replace('%', '%%') for o in (overlays or OV_LEFT))
     imgs = ''.join('<img %s="/img/screens/v2/%s" alt="" %sdecoding="async" width="1280" height="640" data-slide="%d" '
                    'style="position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; object-position: top left; display: block;%s">'
                    % ('src' if n == 0 else 'data-src', f.replace('.png', '.webp'), 'fetchpriority="high" ' if n == 0 else '', n, '' if n == 0 else ' visibility: hidden;')
@@ -168,9 +175,8 @@ def bg_slider():
     meta = ' '.join('data-k%d="%s"' % (n, e(k)) for n, (k, t, c, f) in enumerate(SCREENS))
     return ('<div data-slider %s aria-hidden="true">%s'
             '<div class="uc-scan" style="position: absolute; left: 0; right: 0; height: 2px; background: #63D5FF; box-shadow: 0 0 18px 4px rgba(99,213,255,0.6);"></div>'
-            '<div style="position: absolute; inset: 0; z-index: 4; background: linear-gradient(90deg, rgba(13,12,21,0.94) 0%%, rgba(13,12,21,0.86) 42%%, rgba(13,12,21,0.55) 75%%, rgba(13,12,21,0.45) 100%%);"></div>'
-            '<div style="position: absolute; inset: 0; z-index: 4; background: linear-gradient(180deg, rgba(13,12,21,0.55) 0%%, rgba(13,12,21,0) 22%%, rgba(13,12,21,0) 60%%, rgba(13,12,21,0.95) 100%%);"></div>'
-            '<div style="position: absolute; right: 24px; top: 20px; z-index: 5; padding: 6px 12px; border-radius: 10px; background: rgba(13,12,21,0.78); border: 1px solid rgba(255,255,255,0.12); %s font-size: 13px; color: rgba(255,255,255,0.78);">upcore://screens / <span data-slide-key>%s</span> '
+            + ov +
+            '<div style="position: absolute; ' + label.replace('%', '%%') + ' z-index: 5; padding: 6px 12px; border-radius: 10px; background: rgba(13,12,21,0.78); border: 1px solid rgba(255,255,255,0.12); %s font-size: 13px; color: rgba(255,255,255,0.78);">upcore://screens / <span data-slide-key>%s</span> '
             '<span style="color: #63D5FF;"><span data-slide-num>01</span> / %02d</span></div></div>') % (meta, imgs, MONO, e(SCREENS[0][0]), len(SCREENS))
 
 def home_slides():
@@ -250,3 +256,106 @@ def home_datadog():
         % (' color: #63D5FF;' if a in ('Фильтрация 100% шума', 'Математика вместо ИИ') else '', e(a), DIM, e(b)) for a, b in bp.CORE_V2_CARDS))
     body = [CSS, hdr, hero, strip, b1, b2, accordion, theses, '<div style="padding-top: 72px;">%s</div>' % bp.saas_v2(), final_center(), bp.footer()]
     return bp.page('UpCore — главная (Datadog)', '\n'.join(body), 6000, name='Home-datadog')
+
+# ======================================================================= раунд 115: по 3 подварианта первого экрана для «слайдов» и «Datadog»
+# Ниже первого экрана — то же, что у базового варианта (меняется только секция #top).
+import re as _re
+
+def _swap_hero(html, hero):
+    i = html.index('<section id="top"')
+    j = html.index('</section>', i) + len('</section>')
+    return html[:i] + hero + html[j:]
+
+def _stats(size='clamp(26px, 2.6vw, 38px)', cap=14, center=False, cols='repeat(auto-fit, minmax(190px, 1fr))', gap='20px 32px'):
+    cells = ''.join('<div style="min-width: 0;"><div style="font-size: %s; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; color: %s;">%s</div>'
+                    '<div style="font-size: %dpx; line-height: 1.4; color: rgba(255,255,255,0.78); margin-top: 4px;">%s</div></div>'
+                    % (size, '#63D5FF' if i == 0 else ('#7FDB7A' if big.startswith('+') else '#FFFFFF'), e(big), cap, e(small)) for i, (big, small) in enumerate(STATS))
+    return '<div style="display: grid; grid-template-columns: %s; gap: %s;%s">%s</div>' % (cols, gap, ' text-align: center;' if center else '', cells)
+
+def _btns(center=False):
+    return ('<div class="uc-btns uc-btns--hero2" style="%s">%s%s</div>'
+            % ('justify-self: center; align-self: center;' if center else 'align-self: flex-start;', btn_stand(True), bp.btn('Заказать бесплатный пилот', MAIL, False)))
+
+H1_SPLIT = ('Цифровой тимлид', '[[автоматически оценивает эффективность]] вашей разработки')
+
+# ---- 2A. Всё по центру: крупный заголовок посередине экрана, равномерное затемнение, цифры внизу по центру
+def home_slides_a():
+    ov = ['radial-gradient(70% 70% at 50% 45%, rgba(13,12,21,0.88), rgba(13,12,21,0.66) 70%, rgba(13,12,21,0.6) 100%)',
+          'linear-gradient(180deg, rgba(13,12,21,0.5) 0%, rgba(13,12,21,0) 20%, rgba(13,12,21,0) 65%, rgba(13,12,21,0.96) 100%)']
+    hero = ('<section id="top" class="hv-hero-full" style="align-items: center;">%s'
+            '<div style="position: relative; z-index: 6; width: 100%%; %s padding-top: clamp(56px, 9vh, 120px); padding-bottom: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px;">'
+            '<h1 style="margin: 0; font-size: clamp(40px, 5.4vw, 80px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; max-width: 1120px; text-shadow: 0 2px 30px rgba(13,12,21,0.7);">%s</h1>'
+            '<p style="margin: 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; color: rgba(255,255,255,0.88); max-width: 640px;">%s</p>'
+            '%s<div style="width: 100%%; margin-top: clamp(24px, 6vh, 72px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.16);">%s</div>'
+            '</div></section>') % (bg_slider(ov, 'left: 50%; transform: translateX(-50%); top: 20px;'), W, e(H1), e(SUB), _btns(True), _stats(center=True))
+    return _swap_hero(home_slides(), hero)
+
+# ---- 2B. Кино: огромный заголовок внизу слева, справа от него — абзац и кнопки; цифры — тонкой строкой в самом низу
+def home_slides_b():
+    ov = ['linear-gradient(180deg, rgba(13,12,21,0.6) 0%, rgba(13,12,21,0.15) 25%, rgba(13,12,21,0.55) 55%, rgba(13,12,21,0.97) 100%)',
+          'linear-gradient(90deg, rgba(13,12,21,0.55) 0%, rgba(13,12,21,0) 70%)']
+    hero = ('<section id="top" class="hv-hero-full">%s'
+            '<div style="position: relative; z-index: 6; width: 100%%; %s padding-top: 160px; padding-bottom: 32px;">'
+            '<div style="display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: flex-end; justify-content: space-between;">'
+            '<h1 style="flex: 1 1 760px; min-width: 0; margin: 0; font-size: clamp(42px, 5vw, 76px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; text-shadow: 0 2px 30px rgba(13,12,21,0.7);">%s<br>%s</h1>'
+            '<div class="hv-col-btns" style="flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 8px;">'
+            '<p style="margin: 0; font-size: 19px; line-height: 1.55; color: rgba(255,255,255,0.88);">%s</p>%s</div></div>'
+            '<div style="margin-top: clamp(28px, 5vh, 56px); padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16);">%s</div>'
+            '</div></section>') % (bg_slider(ov), W, e(H1_SPLIT[0]), e(H1_SPLIT[1]), e(SUB), _btns(),
+                                   _stats('clamp(22px, 2vw, 30px)', 13, cols='repeat(auto-fit, minmax(180px, 1fr))'))
+    return _swap_hero(home_slides(), hero)
+
+# ---- 2C. Панель: слева тёмная стеклянная панель с текстом и цифрами 2×2, справа экраны почти без затемнения
+def home_slides_c():
+    ov = ['linear-gradient(90deg, rgba(13,12,21,0.7) 0%, rgba(13,12,21,0.35) 45%, rgba(13,12,21,0.12) 100%)',
+          'linear-gradient(180deg, rgba(13,12,21,0.35) 0%, rgba(13,12,21,0) 15%, rgba(13,12,21,0) 80%, rgba(13,12,21,0.7) 100%)']
+    hero = ('<section id="top" class="hv-hero-full" style="align-items: center;">%s'
+            '<div style="position: relative; z-index: 6; width: 100%%; %s padding-top: 48px; padding-bottom: 48px;">'
+            '<div style="max-width: 600px; padding: clamp(28px, 3vw, 44px); border-radius: 28px; background: rgba(13,12,21,0.82); border: 1px solid rgba(99,213,255,0.25); '
+            'backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 40px 120px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 22px;">'
+            '<h1 style="margin: 0; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 800;">%s</h1>'
+            '<p style="margin: 0; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.84);">%s</p>%s'
+            '<div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);">%s</div></div>'
+            '</div></section>') % (bg_slider(ov), W, e(H1), e(SUB), _btns(),
+                                   _stats('clamp(24px, 2.2vw, 32px)', 13, cols='repeat(2, minmax(0, 1fr))', gap='18px 24px'))
+    return _swap_hero(home_slides(), hero)
+
+def _dd_hero(text_html, shot_html, extra_style=''):
+    return ('<section id="top" style="position: relative; overflow: hidden;%s">'
+            '<div aria-hidden="true" style="position: absolute; left: 50%%; top: 40%%; width: 1400px; height: 900px; transform: translateX(-50%%); background: radial-gradient(closest-side, rgba(99,213,255,0.16), rgba(99,213,255,0)); pointer-events: none;"></div>'
+            '%s%s</section>') % (extra_style, text_html, shot_html)
+
+# ---- 3A. Компактный текст в две строки, экран крупнее и ближе
+def home_datadog_a():
+    txt = ('<div style="position: relative; %s padding-top: clamp(28px, 3.4vw, 48px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;">'
+           '<h1 style="margin: 0; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; max-width: 1200px;">%s<br>%s</h1>'
+           '<p style="margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.8);">%s</p>'
+           '<div class="uc-btns uc-btns--hero2" style="justify-content: center;">%s%s</div></div>') % (W, e(H1_SPLIT[0]), e(H1_SPLIT[1]), e(SUB), btn_demo(), btn_stand())
+    shot_html = ('<div class="hv-tilt" style="position: relative; max-width: 1320px; margin: 28px auto 0; padding: 0 24px;">'
+                 '<div style="transform: rotateX(20deg) rotateZ(-3deg) scale(.98);">%s</div></div>') % bp.slider_web()
+    return _swap_hero(home_datadog(), _dd_hero(txt, shot_html))
+
+# ---- 3B. Текст слева, экран справа в наклоне «уходит» за край
+def home_datadog_b():
+    txt = ('<div style="position: relative; z-index: 2; flex: 0 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">'
+           '<h1 style="margin: 0; font-size: clamp(36px, 3.8vw, 56px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 800;">%s</h1>'
+           '<p style="margin: 0; font-size: 19px; line-height: 1.55; color: rgba(255,255,255,0.82);">%s</p>'
+           '<div class="uc-btns uc-btns--hero2 hv-flex-btns">%s%s</div>%s</div>') % (e(H1), e(SUB), btn_demo(), btn_stand(),
+                                                                        _stats('26px', 13, cols='repeat(2, minmax(0, 1fr))', gap='16px 24px').replace('display: grid;', 'display: grid; margin-top: 8px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);', 1))
+    shot_html = ('<div class="hv-tilt" style="flex: 1 1 560px; min-width: 0; margin-right: -220px;">'
+                 '<div style="transform: rotateY(-22deg) rotateX(8deg) rotateZ(1deg); transform-origin: 0 50%%; width: 980px; max-width: none;">%s</div></div>') % bp.slider_web()
+    inner = '<div style="position: relative; %s padding-top: clamp(40px, 5vw, 72px); padding-bottom: 80px; display: flex; gap: 40px; align-items: center;">%s%s</div>' % (W, txt, shot_html)
+    return _swap_hero(home_datadog(), _dd_hero(inner, ''))
+
+# ---- 3C. Крупный заголовок по центру, цифры строкой под кнопками, экран лежит «столом» и уходит в темноту
+def home_datadog_c():
+    txt = ('<div style="position: relative; %s padding-top: clamp(32px, 4vw, 56px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;">'
+           '<h1 style="margin: 0; font-size: clamp(40px, 5vw, 76px); line-height: 1.0; letter-spacing: -0.045em; font-weight: 800; max-width: 1180px;">%s</h1>'
+           '<p style="margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.8); max-width: 640px;">%s</p>'
+           '<div class="uc-btns uc-btns--hero2" style="justify-content: center;">%s%s</div>'
+           '<div style="width: 100%%; max-width: 1000px; margin-top: 12px;">%s</div></div>') % (W, e(H1), e(SUB), btn_demo(), btn_stand(),
+                                                                                          _stats('24px', 13, center=True, cols='repeat(4, minmax(0, 1fr))', gap='12px 24px'))
+    shot_html = ('<div class="hv-tilt" style="position: relative; max-width: 1400px; margin: 24px auto 0; padding: 0 24px; '
+                 '-webkit-mask-image: linear-gradient(180deg, #000 30%%, transparent 95%%); mask-image: linear-gradient(180deg, #000 30%%, transparent 95%%);">'
+                 '<div style="transform: rotateX(42deg) scale(.96); transform-origin: 50%% 0;">%s</div></div>') % bp.slider_web()
+    return _swap_hero(home_datadog(), _dd_hero(txt, shot_html))

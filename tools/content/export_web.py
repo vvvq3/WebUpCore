@@ -36,7 +36,10 @@ RU_OVERRIDES = {'home': bp.home_v2, 'grade': bp.grade_v2, 'ai': bp.ai_v2, 'proje
                 'blog': lambda: bp.blog_v2(1), 'blog-2': lambda: bp.blog_v2(2), 'blog-3': lambda: bp.blog_v2(3)}
 # Раунд 114: варианты главной для показа владельцу (noindex, без sitemap) — tools/content/home_variants.py
 import home_variants as hv
-RU_EXTRA = {'v-linear': ('v/linear/', hv.home_linear), 'v-slides': ('v/slides/', hv.home_slides), 'v-datadog': ('v/datadog/', hv.home_datadog)}
+RU_EXTRA = {'v-linear': ('v/linear/', hv.home_linear), 'v-slides': ('v/slides/', hv.home_slides), 'v-datadog': ('v/datadog/', hv.home_datadog),
+            # раунд 115: подварианты первого экрана
+            'v-slides-a': ('v/slides-a/', hv.home_slides_a), 'v-slides-b': ('v/slides-b/', hv.home_slides_b), 'v-slides-c': ('v/slides-c/', hv.home_slides_c),
+            'v-datadog-a': ('v/datadog-a/', hv.home_datadog_a), 'v-datadog-b': ('v/datadog-b/', hv.home_datadog_b), 'v-datadog-c': ('v/datadog-c/', hv.home_datadog_c)}
 ANCHORS = {'#top': '', '#grade': 'grade/', '#ai': 'ai/', '#projects': 'projects/', '#mentor': 'mentor/', '#blog': 'blog/',
            '#grade-page': 'grade/', '#ai-page': 'ai/', '#projects-page': 'projects/', '#mentor-page': 'mentor/'}
 FONTS = [("'Bricolage Grotesque'", "'Bricolage Grotesque Variable'"), ("'Onest'", "'Onest Variable'"), ("'JetBrains Mono'", "'JetBrains Mono Variable'"),
