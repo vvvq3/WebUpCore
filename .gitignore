@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 tools/decks/build/
 tools/decks2/build/
+.hallmark/
+.hallmark-log.json
