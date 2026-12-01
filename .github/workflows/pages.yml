@@ -5,7 +5,7 @@ name: GitHub Pages (показ)
 on:
   push:
     branches: [claude/charming-tesla-nky17x]
-    paths: ['site/**', 'docs/decks/**', 'docs/design/hallmark/**', 'tools/content/preview_bundle.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'docs/decks/**', 'docs/design/hallmark/**', 'tools/styles/**', 'tools/content/preview_bundle.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,8 @@ jobs:
         run: mkdir -p ghp/decks && cp -r docs/decks/. ghp/decks/
       - name: Варианты дизайна главной (Hallmark) — /hallmark/
         run: mkdir -p ghp/hallmark && cp -r docs/design/hallmark/. ghp/hallmark/
+      - name: Стили сайта на нашей вёрстке (Hallmark restyle) — /styles/
+        run: python3 tools/styles/build_styles.py ghp && cp -r docs/design/hallmark/styles/. ghp/styles/
       - name: Публикация в ветку gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
