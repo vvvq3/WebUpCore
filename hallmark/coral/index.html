@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpCore: цифровой тимлид</title>
+<meta name="description" content="Цифровой тимлид UpCore автоматически оценивает эффективность разработки: математическая модель переводит код в реальные человеко-часы и рубли.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id="press" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -0.9" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<header class="nav">
+  <div class="container nav__bar">
+    <a class="nav__logo" href="../../" aria-label="UpCore, на главную"><img src="../assets/logo-ink.svg" alt="UpCore" width="269" height="42"></a>
+    <div class="nav__right">
+      <nav aria-label="Основное меню">
+        <ul class="nav__links">
+          <li><a href="#platform">Платформа</a></li>
+          <li><a href="../../grade/">Grade</a></li>
+          <li><a href="../../ai/">AI</a></li>
+          <li><a href="../../projects/">Projects</a></li>
+          <li><a href="../../mentor/">Mentor</a></li>
+          <li><a href="../../blog/">Блог</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--card btn--s nav__demo" href="mailto:office@dex-it.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20UpCore" data-form="demo">Провести демо</a>
+      <details class="menu">
+        <summary>Меню</summary>
+        <div class="menu__panel stock">
+          <ul>
+            <li><a href="#platform">Платформа</a></li>
+            <li><a href="../../grade/">Grade</a></li>
+            <li><a href="../../ai/">AI</a></li>
+            <li><a href="../../projects/">Projects</a></li>
+            <li><a href="../../mentor/">Mentor</a></li>
+            <li><a href="../../blog/">Блог</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+          <a class="btn btn--ink" href="mailto:office@dex-it.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20UpCore" data-form="demo">Провести демо</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero desk" aria-labelledby="hero-h">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-h"><span class="h1-a">Цифровой тимлид</span><span class="h1-b">автоматически оценивает эффективность вашей разработки</span></h1>
+      <p class="lead">Математическая модель переводит код в реальные человеко-часы и рубли, без тайм-трекеров и отчётов.</p>
+      <div class="hero__actions">
+        <a class="btn btn--ink" href="mailto:office@dex-it.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20UpCore" data-form="demo">Провести демо</a>
+        <a class="btn btn--card" href="https://demo.up-core.ru/" target="_blank" rel="noopener">Посмотреть демо-стенд</a>
+      </div>
+    </div>
+
+    <figure class="report" aria-label="Пример: месяц одного разработчика в обычных метриках и в оценке модели">
+      <div class="sheet stock">
+        <div class="sheet__head"><img src="../assets/logo-ink.svg" alt="" width="269" height="42"></div>
+        <p class="sheet__label">Обычные метрики: «выглядит продуктивно»</p>
+        <dl class="looks">
+          <div><dt>строк</dt><dd>10&nbsp;423</dd></div>
+          <div><dt>merge request</dt><dd>35</dd></div>
+          <div><dt>закрытых задач</dt><dd>27</dd></div>
+        </dl>
+        <div class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M8 4l8 8-8 8"/></svg></div>
+        <div class="real">
+          <div>
+            <dl class="ledger">
+              <div><dt>Списано за месяц</dt><dd>160 час</dd></div>
+              <div><dt>Реально решённых задач</dt><dd>80 час</dd></div>
+            </dl>
+            <div class="meter" role="img" aria-label="80 из 160 часов"><span></span></div>
+          </div>
+          <p class="stamp"><small>Эффективность</small><b>50%</b></p>
+        </div>
+      </div>
+      <div class="cost stock">
+        <b>−140 тыс. ₽ / мес</b>
+        <p>скрытые потери бюджета на одном разработчике (техдолг, переделки и простой)</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="figures" aria-label="UpCore в цифрах">
+  <div class="container">
+    <dl class="stats">
+      <div><dt>совпадение с оценкой Senior</dt><dd>96%</dd></div>
+      <div><dt>разработчиков проанализировано</dt><dd>1500+</dd></div>
+      <div><dt>рост выработки команды за первые 3 месяца</dt><dd>+14%</dd></div>
+      <div><dt>экономии в год на каждого разработчика</dt><dd>≈780 тыс.&nbsp;₽</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="map" id="platform" aria-labelledby="map-h">
+  <div class="container">
+    <div class="map__head">
+      <h2 id="map-h">Одна платформа, четыре задачи C-Level</h2>
+      <p class="lead">Один read-only коннект к Git закрывает контроль грейдов, ROI от ИИ, бюджетов и код-ревью.</p>
+    </div>
+
+    <div class="map__grid" role="list" aria-label="Как работает платформа: Git, модель, четыре продукта, результат">
+      <div class="node node--git stock" role="listitem">
+        <h3>Git</h3>
+        <p>GitHub, GitLab, Bitbucket или локальный Git</p>
+      </div>
+      <div class="edge edge--a" aria-hidden="true">
+        <svg class="diagram-edge" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50 L100 50" vector-effect="non-scaling-stroke"/></svg>
+        <span class="edge__step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M8 4l8 8-8 8"/></svg></span>
+      </div>
+      <div class="node node--model" role="listitem">
+        <h3>Математическая модель</h3>
+        <p>калибровка на 300&nbsp;000+ MR</p>
+      </div>
+      <div class="edge edge--b" aria-hidden="true">
+        <svg class="diagram-edge" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50 C45 50 55 12.5 100 12.5" vector-effect="non-scaling-stroke"/><path d="M0 50 C45 50 55 37.5 100 37.5" vector-effect="non-scaling-stroke"/><path d="M0 50 C45 50 55 62.5 100 62.5" vector-effect="non-scaling-stroke"/><path d="M0 50 C45 50 55 87.5 100 87.5" vector-effect="non-scaling-stroke"/></svg>
+        <span class="edge__step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M8 4l8 8-8 8"/></svg></span>
+      </div>
+
+      <div class="node node--product node--p1 stock" role="listitem">
+        <h3><a href="../../grade/">UpCore Grade</a></h3>
+        <p class="node__title">Объективная оценка и грейды</p>
+        <details>
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>Кто реально тянет свой грейд?</summary>
+          <div class="node__more">
+            <p class="node__who"><abbr>CTO</abbr>, <abbr>HRD</abbr>, тимлиды</p>
+            <p>Факт: До 20% ФОТ уходит на инженеров, дающих лишь 4% результата.</p>
+            <ul>
+              <li>Фактический грейд от Junior до Senior по эффективности и 50+ параметрам</li>
+              <li>Рейтинг продуктивности без субъективности тимлидов</li>
+              <li>Прозрачный испытательный срок и база для пересмотра зарплат</li>
+            </ul>
+            <a class="link" href="../../grade/">Подробнее о Grade</a>
+          </div>
+        </details>
+      </div>
+      <div class="node node--product node--p2 stock" role="listitem">
+        <h3><a href="../../ai/">UpCore AI</a></h3>
+        <p class="node__title">Реальный ROI от ИИ и вайбкодинга</p>
+        <details>
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>Окупаются ли ИИ-ассистенты?</summary>
+          <div class="node__more">
+            <p class="node__who"><abbr>CTO</abbr>, <abbr>CFO</abbr></p>
+            <p>Факт: 82% компаний не знают, ускоряет ли ИИ команду или плодит техдолг.</p>
+            <ul>
+              <li>Авто-детект ИИ-кода в MR и доля правок после генерации</li>
+              <li>Аналитика промптов: кто экономит часы, а кто ломает архитектуру</li>
+              <li>Окупаемость лицензий в пересчёте на сэкономленный ФОТ</li>
+            </ul>
+            <a class="link" href="../../ai/">Подробнее об AI</a>
+          </div>
+        </details>
+      </div>
+      <div class="node node--product node--p3 stock" role="listitem">
+        <h3><a href="../../projects/">UpCore Projects</a></h3>
+        <p class="node__title">Бюджет проектов и аудит подрядчиков</p>
+        <details>
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>Сколько реально стоит проект?</summary>
+          <div class="node__more">
+            <p class="node__who"><abbr>CEO</abbr>, <abbr>PMO</abbr>, <abbr>CFO</abbr></p>
+            <p>Факт: Акты аутстаффа и подряда завышаются в среднем на <span class="nw">30-45%</span> к коду.</p>
+            <ul>
+              <li>Сверка актов с кодом: реальные человеко-часы против списанных в Jira</li>
+              <li>Ранний радар срыва сроков при зелёных статусах в трекере</li>
+              <li>Оценка реального бюджета проекта по всей кодовой базе</li>
+            </ul>
+            <a class="link" href="../../projects/">Подробнее о Projects</a>
+          </div>
+        </details>
+      </div>
+      <div class="node node--product node--p4 stock" role="listitem">
+        <h3><a href="../../mentor/">UpCore Mentor</a></h3>
+        <p class="node__title">ИИ-наставник для каждого разработчика</p>
+        <details>
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>Как разгрузить тимлидов?</summary>
+          <div class="node__more">
+            <p class="node__who"><abbr>CTO</abbr>, тимлиды, <abbr>L&amp;D</abbr></p>
+            <p>Факт: Тимлид успевает глубоко проверить лишь <span class="nw">5-10%</span> изменений в коде.</p>
+            <ul>
+              <li>Автоматическое ревью кода, качества, техдолга и задач</li>
+              <li>Системный анализ промптов: повышаем эффективность и качество</li>
+              <li>Индивидуальный план развития на базе системных ошибок</li>
+            </ul>
+            <a class="link" href="../../mentor/">Подробнее о Mentor</a>
+          </div>
+        </details>
+      </div>
+
+      <div class="edge edge--c" aria-hidden="true">
+        <svg class="diagram-edge" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 12.5 C45 12.5 55 50 100 50" vector-effect="non-scaling-stroke"/><path d="M0 37.5 C45 37.5 55 50 100 50" vector-effect="non-scaling-stroke"/><path d="M0 62.5 C45 62.5 55 50 100 50" vector-effect="non-scaling-stroke"/><path d="M0 87.5 C45 87.5 55 50 100 50" vector-effect="non-scaling-stroke"/></svg>
+        <span class="edge__step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M8 4l8 8-8 8"/></svg></span>
+      </div>
+      <div class="node node--out" role="listitem">
+        <h3>Человеко-часы и рубли</h3>
+        <figure class="print stock">
+          <div class="print__img" data-slot="screen-losses" data-kind="product" data-alt="Экран «Потери» UpCore: потери в рублях и реальная ставка"><img src="../assets/screens/13-losses.webp" alt="Экран «Потери» в UpCore" width="1280" height="640" loading="lazy"></div>
+          <figcaption><b>Потери</b> потери в рублях и реальная ставка</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="model" aria-labelledby="model-h">
+  <div class="container">
+    <div class="model__split">
+      <div class="model__text">
+        <h2 id="model-h">Считаем инженерную ценность кода, а не строки и часы за экраном</h2>
+        <p class="lead">Детерминированная модель (калибровка на 300&nbsp;000+ MR) оценивает трудоёмкость изменений так же, как Senior-ревьюер: за 1 секунду и без слежки за сотрудниками.</p>
+      </div>
+      <figure class="print print--tilt stock">
+        <div class="print__img" data-slot="screen-code" data-kind="product" data-alt="Экран «Код» UpCore: результирующий код, контрибуция, архитектура и уровень багов"><img src="../assets/screens/04-code.webp" alt="Экран «Код» в UpCore" width="1280" height="640" loading="lazy"></div>
+        <figcaption><b>Код</b> результирующий код, контрибуция, архитектура и уровень багов</figcaption>
+      </figure>
+    </div>
+    <dl class="theses">
+      <div><dt>50+ параметров анализа</dt><dd>Логическая и архитектурная сложность, churn, технологии, работа с legacy, качество кода и уровень багов.</dd></div>
+      <div><dt>Фильтрация 100% шума</dt><dd>Автогенерация, копипаст, бойлерплейт, форматирование, переименования и&nbsp;т.&nbsp;д.</dd></div>
+      <div><dt>Математика вместо ИИ</dt><dd>Никаких галлюцинаций LLM: один и тот же код всегда получает одинаковую оценку.</dd></div>
+      <div><dt>Экологично для команды</dt><dd>Без агентов на ПК, без скриншотов экрана и без ручного заполнения таймшитов.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="screens" aria-label="Экраны UpCore">
+  <div class="container">
+    <figure class="lead-print">
+      <div class="print stock">
+        <div class="print__img" data-slot="screen-company" data-kind="product" data-alt="Экран «Компания» UpCore: дашборд компании"><img src="../assets/screens/14-company.webp" alt="Экран «Компания» в UpCore" width="1280" height="640" loading="lazy"></div>
+      </div>
+      <figcaption><b>Компания</b> дашборд компании: эффективность, ИИ, проекты и грейды</figcaption>
+    </figure>
+  </div>
+  <ul class="rail" tabindex="0" aria-label="Другие экраны UpCore, прокрутка вбок">
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-level" data-kind="product" data-alt="Экран «Уровень»"><img src="../assets/screens/01-level.webp" alt="Экран «Уровень» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Уровень</b> звезда грейда по 10 факторам и динамика роста</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-efficiency" data-kind="product" data-alt="Экран «Эффективность»"><img src="../assets/screens/02-efficiency.webp" alt="Экран «Эффективность» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Эффективность</b> ценность за месяц в часах и рублях, рейтинг</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-team" data-kind="product" data-alt="Экран «Команда»"><img src="../assets/screens/03-team.webp" alt="Экран «Команда» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Команда</b> эффективность, грейд и вклад каждого за месяц и за 3 месяца</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-quality" data-kind="product" data-alt="Экран «Качество»"><img src="../assets/screens/05-quality.webp" alt="Экран «Качество» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Качество</b> ИИ-ревью каждого MR и дефекты по тяжести</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-calendar" data-kind="product" data-alt="Экран «Календарь»"><img src="../assets/screens/06-calendar.webp" alt="Экран «Календарь» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Календарь</b> Jira, MR и коммиты по дням</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-dynamics" data-kind="product" data-alt="Экран «Динамика»"><img src="../assets/screens/07-dynamics.webp" alt="Экран «Динамика» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Динамика</b> тренд производительности по неделям</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-tech" data-kind="product" data-alt="Экран «Технологии»"><img src="../assets/screens/08-tech.webp" alt="Экран «Технологии» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Технологии</b> карта технологий и мэтч с проектом</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-rating" data-kind="product" data-alt="Экран «Рейтинг»"><img src="../assets/screens/09-rating.webp" alt="Экран «Рейтинг» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Рейтинг</b> по компании, стеку и проекту</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-project" data-kind="product" data-alt="Экран «Проект»"><img src="../assets/screens/10-project.webp" alt="Экран «Проект» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Проект</b> эффективность проекта за месяц и за 3 месяца</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-insights" data-kind="product" data-alt="Экран «Выводы»"><img src="../assets/screens/11-insights.webp" alt="Экран «Выводы» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Выводы</b> сводный отчёт по компании</figcaption></figure></li>
+    <li><figure class="print stock"><div class="print__img" data-slot="screen-timesheet" data-kind="product" data-alt="Экран «Табель»"><img src="../assets/screens/12-timesheet.webp" alt="Экран «Табель» в UpCore" width="1280" height="640" loading="lazy"></div><figcaption><b>Табель</b> эффективность команды по месяцам</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="econ" aria-labelledby="econ-h">
+  <div class="container econ__grid">
+    <div class="econ__text">
+      <h2 id="econ-h">Окупаемость платформы на команде из 100 инженеров</h2>
+      <dl class="effects">
+        <div><dt>рост фактической выработки за счёт прозрачности</dt><dd>до +30%</dd></div>
+        <div><dt>time-to-market: потери в процессах становятся видны</dt><dd>−20%</dd></div>
+        <div><dt>тимлидов на 100 инженеров освобождается от рутинного ревью</dt><dd>2,5 ставки</dd></div>
+      </dl>
+    </div>
+    <div class="statement stock">
+      <h3>Эффект на команду из 100 разработчиков</h3>
+      <table class="calc">
+        <tbody>
+          <tr><td>Берём половину «дыры» 20% неэффективных: −10% потерь ФОТ</td><td class="amt">≈2,5 млн&nbsp;₽</td></tr>
+          <tr><td>+12% к выработке остальных, от прозрачности</td><td class="amt">≈3,0 млн&nbsp;₽</td></tr>
+          <tr><td>2,5 ставки тимлидов освобождаются от ручной оценки</td><td class="amt">≈1,0 млн&nbsp;₽</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Итого в месяц</th><td class="amt amt--total">≈6,5 млн&nbsp;₽</td></tr>
+        </tfoot>
+      </table>
+      <dl class="calc__year">
+        <div><dt>В год на команду</dt><dd>≈78 млн&nbsp;₽</dd></div>
+        <div><dt>На одного разработчика в год</dt><dd>≈780 тыс.&nbsp;₽</dd></div>
+      </dl>
+      <details class="calc__base">
+        <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>База консервативного расчёта</summary>
+        <p>100 разработчиков при минимальной базовой ставке 250 тыс.&nbsp;₽/мес (ФОТ 25 млн&nbsp;₽/мес) и ставке тимлида 400 тыс.&nbsp;₽/мес. При корпоративном ФОТ <span class="nw">400-600</span> тыс.&nbsp;₽/мес на инженера экономический эффект увеличивается в <span class="nw">1,6-2,4</span> раза.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="connect" aria-labelledby="connect-h">
+  <div class="container">
+    <h2 id="connect-h">Подключение за минуты. Код остаётся у вас.</h2>
+    <div class="connect__grid">
+      <div class="connect__steps">
+        <h3>Развёртывание и первый отчёт за 1 час</h3>
+        <ol class="steps">
+          <li><b>Облако или On-Premise</b> подключение к GitHub, GitLab, Bitbucket или локальному Git</li>
+          <li><b>Только Read-Only доступ</b> без прав на изменение репозиториев</li>
+          <li><b>Результат через 1 час</b> проанализируем работу за последние 6 месяцев</li>
+        </ol>
+        <p class="stack__label">Любой стек</p>
+        <ul class="stack">
+          <li>C#</li><li>Java</li><li>Go</li><li>Python</li><li>Kotlin</li><li>PHP</li><li>JS/TS</li><li>C++</li><li>1С</li>
+        </ul>
+      </div>
+      <dl class="safety">
+        <div><dt>On-Premise в закрытом контуре</dt><dd>Развёртывание внутри периметра компании без доступа в интернет. Серверные GPU не требуются.</dd></div>
+        <div><dt>Простая интеграция</dt><dd>Система легко интегрируется с уже существующими корпоративными трекерами, дашбордами, отчётами и MCP.</dd></div>
+        <div><dt>Готовы к проверке ИБ</dt><dd>Простая установка и документация, карта модулей для ИБ. Все доступы только на чтение, код не переносится. Ролевая модель и полное логирование.</dd></div>
+        <div><dt>Оплата после пилота</dt><dd>Бесплатный пилот на <span class="nw">2-3</span> проектах. Платите, когда подтвердите точность на своих данных.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="close desk" id="contacts">
+  <div class="container close__grid">
+    <div class="letter stock">
+      <h2>Проведите бесплатный пилот на <span class="nw">2-3</span> репозиториях</h2>
+      <p class="lead">Покажем реальную трудоёмкость проектов и окупаемость ИИ по истории вашего кода за последние 6 месяцев.</p>
+      <div class="letter__actions">
+        <a class="btn btn--ink" href="mailto:office@dex-it.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20UpCore" data-form="pilot">Заказать бесплатный пилот</a>
+        <a class="btn btn--card" href="https://demo.up-core.ru/" target="_blank" rel="noopener">Открыть демо-стенд</a>
+      </div>
+      <dl class="contacts">
+        <div><dt>Телефон</dt><dd><a class="link" href="tel:+79858483555">+7 (985) 848-35-55</a></dd></div>
+        <div><dt>Telegram</dt><dd><a class="link" href="https://t.me/IvanGel_Dex">@IvanGel_Dex</a></dd></div>
+        <div><dt>Почта</dt><dd><a class="link" href="mailto:office@dex-it.ru">office@dex-it.ru</a></dd></div>
+      </dl>
+    </div>
+    <div class="card stock">
+      <img src="../assets/logo-ink.svg" alt="UpCore" width="269" height="42" loading="lazy">
+      <p class="card__sign">Продукт компании Dex</p>
+      <ul>
+        <li><a class="link" href="tel:+79300664620">+7 (930) 066-46-20</a></li>
+        <li><a class="link" href="mailto:office@dex-it.ru">office@dex-it.ru</a></li>
+        <li><a class="link" href="https://t.me/upcore_ai">@upcore_ai</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
