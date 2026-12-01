@@ -28,11 +28,11 @@ const site = Astro.site!.toString().replace(/\/$/, '');
 const ruUrl = `${site}/${route}`;
 const enUrl = `${site}/en/${route}`;
 const canonical = lang === 'ru' ? ruUrl : enUrl;
-const hasEn = !page.startsWith('blog'); // раунд 95: английского блога нет — без hreflang на /en/blog/
+const hasEn = !page.startsWith('blog') && !page.startsWith('v-'); // раунд 95: английского блога нет — без hreflang на /en/blog/
 const ogLang = lang === 'ru' ? 'ru_RU' : 'en_US';
-const ogKey = page === '404' ? 'home' : page.replace(/-\d$/, '');
+const ogKey = page === '404' || page.startsWith('v-') ? 'home' : page.replace(/-\d$/, '');
 const ogImage = `${site}/og/${lang}-${ogKey}.png`;
-const accKey = (page.startsWith('blog') ? 'blog' : page === '404' ? 'home' : page) as keyof typeof PRODUCT_COLORS;
+const accKey = (page.startsWith('blog') ? 'blog' : page === '404' || page.startsWith('v-') ? 'home' : page) as keyof typeof PRODUCT_COLORS;
 const acc = PRODUCT_COLORS[accKey];
 const t = ui[lang];
 ---

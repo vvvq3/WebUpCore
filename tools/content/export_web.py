@@ -34,7 +34,9 @@ PAGES = {
 # Откатить страницу к прежней версии — убрать её из RU_OVERRIDES.
 RU_OVERRIDES = {'home': bp.home_v2, 'grade': bp.grade_v2, 'ai': bp.ai_v2, 'projects': bp.proj_v2, 'mentor': bp.mentor_v2,
                 'blog': lambda: bp.blog_v2(1), 'blog-2': lambda: bp.blog_v2(2), 'blog-3': lambda: bp.blog_v2(3)}
-RU_EXTRA = {}
+# Раунд 114: варианты главной для показа владельцу (noindex, без sitemap) — tools/content/home_variants.py
+import home_variants as hv
+RU_EXTRA = {'v-linear': ('v/linear/', hv.home_linear), 'v-slides': ('v/slides/', hv.home_slides), 'v-datadog': ('v/datadog/', hv.home_datadog)}
 ANCHORS = {'#top': '', '#grade': 'grade/', '#ai': 'ai/', '#projects': 'projects/', '#mentor': 'mentor/', '#blog': 'blog/',
            '#grade-page': 'grade/', '#ai-page': 'ai/', '#projects-page': 'projects/', '#mentor-page': 'mentor/'}
 FONTS = [("'Bricolage Grotesque'", "'Bricolage Grotesque Variable'"), ("'Onest'", "'Onest Variable'"), ("'JetBrains Mono'", "'JetBrains Mono Variable'"),

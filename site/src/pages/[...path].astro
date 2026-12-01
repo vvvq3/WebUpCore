@@ -2,7 +2,7 @@
 // Все страницы сайта (RU и EN) из утверждённых макетов: фрагменты site/src/generated/<lang>/<page>.html
 // создаёт tools/content/export_web.py. Править тексты и вёрстку — в tools/content/build_pages.py.
 import Base from '../layouts/Base.astro';
-import { SEO, ROUTES, type PageKey } from '../data/seo';
+import { SEO, ROUTES, PREVIEW_KEYS, type PageKey } from '../data/seo';
 import type { Lang } from '../data/i18n';
 import { themeHtml } from '../data/theme';
 
@@ -17,7 +17,7 @@ export function getStaticPaths() {
     if (!(key in ROUTES)) continue;
     const route = ROUTES[key].replace(/\/$/, '');
     const path = [lang === 'en' ? 'en' : '', route].filter(Boolean).join('/') || undefined;
-    out.push({ params: { path }, props: { lang, key, html } });
+    out.push({ params: { path }, props: { lang, key, html, noindex: PREVIEW_KEYS.includes(key) } });
   }
   return out;
 }
@@ -43,7 +43,7 @@ const app = {
   publisher: { '@type': 'Organization', name: 'UpCore' },
 };
 const jsonLd: object[] = [org];
-if (!key.startsWith('blog')) jsonLd.push(app);
+if (!key.startsWith('blog') && !PREVIEW_KEYS.includes(key)) jsonLd.push(app);
 if (qs.length && qs.length === as.length) jsonLd.push({
   '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
   mainEntity: qs.map((q, i) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: as[i] } })),

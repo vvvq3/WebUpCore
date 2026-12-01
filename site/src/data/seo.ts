@@ -2,10 +2,13 @@
 // Семантическое ядро целиком — docs/SEO.md (корень репозитория).
 import type { Lang } from './i18n';
 
-export type PageKey = 'home' | 'grade' | 'ai' | 'projects' | 'mentor' | 'blog' | 'blog-2' | 'blog-3';
+export type PageKey = 'home' | 'grade' | 'ai' | 'projects' | 'mentor' | 'blog' | 'blog-2' | 'blog-3' | 'v-linear' | 'v-slides' | 'v-datadog';
+/** Раунд 114: варианты главной для показа владельцу — noindex и без sitemap. */
+export const PREVIEW_KEYS: PageKey[] = ['v-linear', 'v-slides', 'v-datadog'];
 
 export const ROUTES: Record<PageKey, string> = {
   home: '', grade: 'grade/', ai: 'ai/', projects: 'projects/', mentor: 'mentor/', blog: 'blog/', 'blog-2': 'blog/2/', 'blog-3': 'blog/3/',
+  'v-linear': 'v/linear/', 'v-slides': 'v/slides/', 'v-datadog': 'v/datadog/',
 };
 
 type Meta = { title: string; description: string; keywords: string };
@@ -52,6 +55,9 @@ export const SEO: Record<Lang, Record<PageKey, Meta>> = {
       description: 'Посты канала «ИИ-тимлид UpCore»: ROI цифрового тимлида, закон Гудхарта, эпоха вайбкодинга.',
       keywords: 'блог UpCore, ROI разработки, вайбкодинг',
     },
+    'v-linear': { title: 'UpCore — главная, вариант «Linear»', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-slides': { title: 'UpCore — главная, вариант «Слайды на весь экран»', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
+    'v-datadog': { title: 'UpCore — главная, вариант «Datadog»', description: 'Вариант главной страницы UpCore для согласования.', keywords: '' },
   },
   en: {
     home: {
@@ -94,5 +100,8 @@ export const SEO: Record<Lang, Record<PageKey, Meta>> = {
       description: 'Posts from the “AI Team Lead UpCore” channel: digital team lead ROI, Goodhart’s law, the era of vibe coding.',
       keywords: 'UpCore blog, engineering ROI, vibe coding',
     },
+    'v-linear': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-slides': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
+    'v-datadog': { title: 'UpCore — home preview', description: 'Preview.', keywords: '' },
   },
 };
